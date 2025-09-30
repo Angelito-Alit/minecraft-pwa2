@@ -1,70 +1,115 @@
-# Getting Started with Create React App
+# Mi Mundo Minecraft - PWA
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación Web Progresiva (PWA) sencilla con temática de Minecraft que implementa App Shell y funciona sin conexión.
 
-## Available Scripts
+## 📋 Características
 
-In the project directory, you can run:
+- **App Shell completo**: Encabezado, menú, contenido dinámico y pie de página
+- **Service Worker**: Caché de archivos para funcionamiento offline
+- **Manifest.json**: Configuración para instalar como app
+- **Contenido dinámico**: 3 vistas diferentes (Bloques, Mobs, Tareas)
+- **Diseño Minecraft**: Colores tierra sin degradados, estilo pixelado
 
-### `npm start`
+## 🏗️ Arquitectura
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+mi-minecraft-pwa/
+├── public/
+│   ├── index.html          # HTML principal con registro de SW
+│   ├── manifest.json       # Configuración de la PWA
+│   ├── service-worker.js   # Service Worker para caché
+│   ├── icon-192.png        # Icono 192x192
+│   └── icon-512.png        # Icono 512x512
+├── src/
+│   ├── App.jsx             # Componente principal con App Shell
+│   └── index.js            # Punto de entrada
+└── README.md
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🚀 Instalación
 
-### `npm test`
+1. Clonar el repositorio
+2. Instalar dependencias:
+```bash
+npm install
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+3. Iniciar servidor de desarrollo:
+```bash
+npm start
+```
 
-### `npm run build`
+4. Para producción:
+```bash
+npm run build
+npm install -g serve
+serve -s build
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🧪 Cómo probar el funcionamiento offline
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Opción 1: Chrome DevTools
+1. Abrir la aplicación en Chrome
+2. Presionar F12 para abrir DevTools
+3. Ir a la pestaña "Application"
+4. En "Service Workers" verificar que esté activo
+5. Marcar la casilla "Offline"
+6. Recargar la página (F5)
+7. La app seguirá funcionando
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Opción 2: Sin conexión real
+1. Abrir la aplicación
+2. Esperar a que cargue completamente
+3. Desactivar WiFi/datos
+4. Recargar la página
+5. La app debe seguir funcionando
 
-### `npm run eject`
+## 📱 Instalación como app
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. Abrir en Chrome (escritorio o móvil)
+2. Buscar el ícono de instalación en la barra de direcciones
+3. Click en "Instalar"
+4. La app se instala como aplicación nativa
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🎨 Paleta de colores
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- **Fondo principal**: `#8B4513` (marrón tierra)
+- **Encabezado/Footer**: `#654321` (marrón oscuro)
+- **Menú**: `#D2691E` (chocolate)
+- **Botones**: `#8B4513` / `#4CAF50` (verde activo)
+- **Contenido**: `#A0522D` (sienna)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## ⚙️ Funcionamiento del Service Worker
 
-## Learn More
+El Service Worker almacena en caché:
+- HTML principal
+- Archivos CSS y JS
+- Manifest.json
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+**Estrategia**: Cache First
+- Primero busca en caché
+- Si no existe, hace petición a la red
+- Guarda nuevas peticiones en caché
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 📊 Componentes del App Shell
 
-### Code Splitting
+### Encabezado
+- Título de la aplicación
+- Subtítulo descriptivo
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Menú principal
+- 3 botones de navegación
+- Indicador visual de vista activa
 
-### Analyzing the Bundle Size
+### Contenido dinámico
+- Simula carga de datos
+- Cambia según la vista seleccionada
+- Lista de elementos con emojis
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
 
-### Making a Progressive Web App
+## 🔧 Tecnologías
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **React 18**: Framework principal
+- **Service Worker**: Caché y offline
+- **Web App Manifest**: Instalación PWA
+- **CSS en línea**: Estilos simples
