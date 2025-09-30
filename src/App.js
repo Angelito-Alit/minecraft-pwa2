@@ -29,6 +29,16 @@ function App() {
     ]
   };
 
+  // Función para marcar/desmarcar tareas
+  const cambiarTarea = (idTarea) => {
+    setItems(items.map(item => {
+      if (item.id === idTarea) {
+        return { ...item, completada: !item.completada };
+      }
+      return item;
+    }));
+  };
+
   // Cargar contenido cuando cambia la vista
   useEffect(() => {
     cargarContenido();
@@ -146,6 +156,7 @@ function App() {
                 {items.map(item => (
                   <li
                     key={item.id}
+                    onClick={() => item.completada !== undefined && cambiarTarea(item.id)}
                     style={{
                       backgroundColor: '#D2691E',
                       color: '#FFF',
@@ -153,13 +164,23 @@ function App() {
                       marginBottom: '10px',
                       borderRadius: '4px',
                       border: '2px solid #8B4513',
-                      fontSize: '18px'
+                      fontSize: '18px',
+                      cursor: item.completada !== undefined ? 'pointer' : 'default',
+                      transition: 'background-color 0.2s'
+                    }}
+                    onMouseEnter={(e) => {
+                      if (item.completada !== undefined) {
+                        e.target.style.backgroundColor = '#CD853F';
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      e.target.style.backgroundColor = '#D2691E';
                     }}
                   >
                     {item.emoji && <span>{item.emoji} </span>}
                     {item.nombre}
                     {item.completada !== undefined && (
-                      <span style={{ marginLeft: '10px' }}>
+                      <span style={{ marginLeft: '10px', fontSize: '20px' }}>
                         {item.completada ? '✅' : '⬜'}
                       </span>
                     )}
@@ -180,9 +201,9 @@ function App() {
         marginTop: '20px',
         borderTop: '4px solid #3d2817'
       }}>
-        <p style={{ margin: 0 }}>© 2025 Elchino - PWA</p>
+        <p style={{ margin: 0 }}>© 2025 Mi Mundo Minecraft - PWA</p>
         <p style={{ margin: '5px 0 0 0', fontSize: '12px' }}>
-          App Shell funcional con Service Worker de angelito siiiuuu
+          App Shell funcional con Service Worker
         </p>
       </footer>
     </div>

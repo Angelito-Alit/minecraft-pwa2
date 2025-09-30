@@ -26,10 +26,18 @@
     // Verificar si el navegador soporta Service Workers
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
+        // Desregistrar cualquier Service Worker previo
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for(let registration of registrations) {
+            registration.unregister();
+          }
+        });
+        
+        // Registrar nuestro Service Worker
         navigator.serviceWorker
           .register('/service-worker.js')
           .then((registro) => {
-            console.log('Service Worker registrado:', registro);
+            console.log('Service Worker registrado correctamente:', registro);
           })
           .catch((error) => {
             console.log('Error al registrar Service Worker:', error);
